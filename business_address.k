@@ -1,7 +1,7 @@
 namespace business_address;
 
 import std;
-import .internal.core;
+import .internal.business_address_core;
 
 struct PostalAddress {
     ok:         bool = false,
@@ -23,12 +23,12 @@ fn parse_address(raw: const u8[:]) -> PostalAddress {
     if raw.len < 7 {
         return PostalAddress { ok: false, rc: 1, .. };
     }
-    if !core::is_upper(raw[0]) || !core::is_upper(raw[1]) || raw[2] != 124 {
+    if !business_address_core::is_upper(raw[0]) || !business_address_core::is_upper(raw[1]) || raw[2] != 124 {
         return PostalAddress { ok: false, rc: 1, .. };
     }
-    let p2 = core::find_bar(raw, 3);
+    let p2 = business_address_core::find_bar(raw, 3);
     if p2 < 0 { return PostalAddress { ok: false, rc: 2, .. }; }
-    let p3 = core::find_bar(raw, p2 + 1);
+    let p3 = business_address_core::find_bar(raw, p2 + 1);
     if p3 < 0 { return PostalAddress { ok: false, rc: 2, .. }; }
     let plen = p2 - 3;
     let clen = p3 - (p2 + 1);
