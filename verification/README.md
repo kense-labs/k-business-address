@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `0e28228eadabf3ff6a32385f3f2fc90e90424e7d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `5a35733344170825f315f196f7a5ee4bab74d268`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为结构化国际邮寄地址解析 (CC|POSTAL|CITY|STREET)，校验 ISO-3166 二位大写国家码、邮编与必填城市/街道字段。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为合法多国地址、非法国家码、缺段与空邮编共 16 组地址解析验证。
-- 契约文件 SHA-256 为 `c6f3d2e36fa5973d551265abd6f5b8bffe50b627b3532f52c76cb621e9926367`。
+- 契约文件 SHA-256 为 `cfdacffc17bc75c507f1f75a862367a2a806720958adf1bda65496fb2aa2f8dd`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::is_upper(raw[0]) || !core::is_upper(raw[1]) || raw[2] != 124 {` 改为 `    if raw[2] != 124 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !business_address_core::is_upper(raw[0]) || !business_address_core::is_upper(raw[1]) || raw[2] != 124 {` 改为 `    if raw[2] != 124 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

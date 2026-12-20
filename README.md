@@ -1,6 +1,6 @@
 # k-business-address
 
-K1896 · 邮寄地址结构 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1896 · 邮寄地址结构 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 结构化国际邮寄地址解析 (CC|POSTAL|CITY|STREET)，校验 ISO-3166 二位大写国家码、邮编与必填城市/街道字段。
 
@@ -11,7 +11,7 @@ K1896 · 邮寄地址结构 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_address;`：
 
 ```sh
-k add kense-labs/k-business-address --version "^0.1.0"
+k add kense-labs/k-business-address --version "^0.1.1"
 k lock
 k audit
 ```
