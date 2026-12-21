@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `39dfe98d5faebf98a4ed7aac28814efdc3f87ecf`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `efdc884c5c0e2306beecd834d0339e0f2a412ecc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为结构化国际邮寄地址解析 (CC|POSTAL|CITY|STREET)，校验 ISO-3166 二位大写国家码、邮编与必填城市/街道字段。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为合法多国地址、非法国家码、缺段与空邮编共 16 组地址解析验证。
