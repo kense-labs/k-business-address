@@ -11,14 +11,14 @@ struct PostalAddress {
     street_len: i64  = 0,
 }
 
-fn address_diagnostic(rc: i64) -> const u8[:] {
+inline fn address_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_iso_country_prefix"; }
     if rc == 2 { return "missing_address_segments"; }
     return "empty_required_address_field";
 }
 
-fn parse_address(raw: const u8[:]) -> PostalAddress {
+inline fn parse_address(raw: const u8[:]) -> PostalAddress {
     // Format: CC|POSTAL|CITY|STREET
     if raw.len < 7 {
         return PostalAddress { ok: false, rc: 1, .. };
